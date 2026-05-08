@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>SoftSell - Resell Unused Software Licenses</title>
+  <meta name="description" content="SoftSell helps businesses sell unused software licenses quickly, securely, and at fair market value." />
+  <meta name="keywords" content="software resale, unused licenses, license marketplace, SaaS resale, SoftSell" />
+
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --border: #e2e8f0;
+      --soft: #eff6ff;
+    }
+
+    body.dark {
+      --bg: #020617;
+      --card: #0f172a;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #60a5fa;
+      --primary-dark: #3b82f6;
+      --border: #1e293b;
+      --soft: #111827;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      max-width: 1100px;
+      margin: auto;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 24px;
+      color: var(--primary);
+    }
+
+    .nav button {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 20px;
+      cursor: pointer;
+    }
+
+    section {
+      max-width: 1100px;
+      margin: auto;
+      padding: 70px 20px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 40px;
+      align-items: center;
+      min-height: 80vh;
+    }
+
+    .hero h1 {
+      font-size: 52px;
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      font-size: 19px;
+      color: var(--muted);
+      margin-bottom: 28px;
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--primary);
+      color: white;
+      padding: 14px 22px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .btn:hover {
+      background: var(--primary-dark);
+    }
+
+    .hero-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 30px;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.08);
+    }
+
+    .metric {
+      margin-bottom: 20px;
+      padding: 18px;
+      background: var(--soft);
+      border-radius: 16px;
+    }
+
+    .metric strong {
+      font-size: 28px;
+      display: block;
+      color: var(--primary);
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .section-title h2 {
+      font-size: 36px;
+      margin-bottom: 10px;
+    }
+
+    .section-title p {
+      color: var(--muted);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 26px;
+      border-radius: 18px;
+    }
+
+    .icon {
+      font-size: 34px;
+      margin-bottom: 14px;
+    }
+
+    .card h3 {
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: var(--muted);
+    }
+
+    .testimonials {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .quote {
+      font-style: italic;
+      margin-bottom: 16px;
+    }
+
+    form {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px;
+      max-width: 700px;
+      margin: auto;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 13px;
+      margin-bottom: 15px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 15px;
+    }
+
+    textarea {
+      min-height: 120px;
+    }
+
+    form button {
+      width: 100%;
+      border: none;
+      background: var(--primary);
+      color: white;
+      padding: 14px;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px 20px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+
+    .chat {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      width: 300px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+      overflow: hidden;
+    }
+
+    .chat-head {
+      background: var(--primary);
+      color: white;
+      padding: 12px;
+      font-weight: 700;
+    }
+
+    .chat-body {
+      padding: 14px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .chat input {
+      margin: 0;
+      border-radius: 0;
+      border-left: none;
+      border-right: none;
+      border-bottom: none;
+    }
+
+    @media (max-width: 800px) {
+      .hero {
+        grid-template-columns: 1fr;
+        min-height: auto;
+      }
+
+      .hero h1 {
+        font-size: 38px;
+      }
+
+      .grid,
+      .testimonials {
+        grid-template-columns: 1fr;
+      }
+
+      .chat {
+        width: calc(100% - 40px);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="nav">
+      <div class="logo">SoftSell</div>
+      <button onclick="toggleTheme()">Light / Dark</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div>
+      <h1>Turn unused software licenses into real value.</h1>
+      <p>
+        SoftSell helps companies resell unused software licenses through a secure,
+        transparent, and fast marketplace.
+      </p>
+      <a class="btn" href="#contact">Get a Free Valuation</a>
+    </div>
+
+    <div class="hero-card">
+      <div class="metric">
+        <strong>48 hrs</strong>
+        Average valuation time
+      </div>
+      <div class="metric">
+        <strong>Secure</strong>
+        Verified buyers and sellers
+      </div>
+      <div class="metric">
+        <strong>Fair pricing</strong>
+        Market-based resale value
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-title">
+      <h2>How It Works</h2>
+      <p>Sell your unused licenses in three simple steps.</p>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <div class="icon">1</div>
+        <h3>Upload License</h3>
+        <p>Share basic license details such as software name, quantity, and validity.</p>
+      </div>
+
+      <div class="card">
+        <div class="icon">2</div>
+        <h3>Get Valuation</h3>
+        <p>Our team reviews your license and gives you a fair resale estimate.</p>
+      </div>
+
+      <div class="card">
+        <div class="icon">3</div>
+        <h3>Get Paid</h3>
+        <p>Once a verified buyer purchases the license, you receive your payment.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-title">
+      <h2>Why Choose SoftSell?</h2>
+      <p>Built for businesses that want speed, trust, and better recovery value.</p>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h3>Verified Marketplace</h3>
+        <p>We work with trusted buyers and sellers to reduce risk.</p>
+      </div>
+
+      <div class="card">
+        <h3>Quick Process</h3>
+        <p>From valuation to payout, our process is simple and efficient.</p>
+      </div>
+
+      <div class="card">
+        <h3>Better Returns</h3>
+        <p>Recover value from licenses that would otherwise sit unused.</p>
+      </div>
+
+      <div class="card">
+        <h3>Compliance First</h3>
+        <p>We help ensure license transfer requirements are properly reviewed.</p>
+      </div>
+
+      <div class="card">
+        <h3>Human Support</h3>
+        <p>Our team guides you through every step of the resale process.</p>
+      </div>
+
+      <div class="card">
+        <h3>Business Friendly</h3>
+        <p>Designed for startups, agencies, IT teams, and growing companies.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-title">
+      <h2>Customer Stories</h2>
+      <p>Trusted by teams looking to recover unused software spend.</p>
+    </div>
+
+    <div class="grid testimonials">
+      <div class="card">
+        <p class="quote">
+          “SoftSell helped us recover value from unused licenses after our team downsized.”
+        </p>
+        <strong>Priya Mehta</strong>
+        <p>Operations Manager, CloudNova</p>
+      </div>
+
+      <div class="card">
+        <p class="quote">
+          “The valuation was quick, the process was clear, and the payout was smooth.”
+        </p>
+        <strong>Arjun Rao</strong>
+        <p>IT Lead, BrightStack</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="section-title">
+      <h2>Get Your License Valued</h2>
+      <p>Fill out the form and our team will contact you.</p>
+    </div>
+
+    <form onsubmit="submitForm(event)">
+      <input type="text" id="name" placeholder="Full Name" required />
+      <input type="email" id="email" placeholder="Work Email" required />
+      <input type="text" id="company" placeholder="Company Name" required />
+
+      <select id="license" required>
+        <option value="">Select License Type</option>
+        <option>CRM Software</option>
+        <option>Design Software</option>
+        <option>Cloud Software</option>
+        <option>Security Software</option>
+        <option>Productivity Software</option>
+      </select>
+
+      <textarea id="message" placeholder="Tell us about your unused licenses" required></textarea>
+      <button type="submit">Submit Request</button>
+    </form>
+  </section>
+
+  <footer>
+    © 2026 SoftSell. All rights reserved.
+  </footer>
+
+  <div class="chat">
+    <div class="chat-head">SoftSell Assistant</div>
+    <div class="chat-body" id="chatText">
+      Ask: “How do I sell my license?”
+    </div>
+    <input type="text" placeholder="Type a question..." onkeydown="chatReply(event)" />
+  </div>
+
+  <script>
+    function toggleTheme() {
+      document.body.classList.toggle("dark");
+    }
+
+    function submitForm(event) {
+      event.preventDefault();
+      alert("Thank you. Your request has been submitted successfully.");
+      event.target.reset();
+    }
+
+    function chatReply(event) {
+      if (event.key === "Enter") {
+        const text = event.target.value.toLowerCase();
+        const box = document.getElementById("chatText");
+
+        if (text.includes("sell") || text.includes("license")) {
+          box.textContent = "Upload your license details, get a valuation, and receive payment after buyer verification.";
+        } else if (text.includes("payment") || text.includes("paid")) {
+          box.textContent = "Payments are processed after the license transfer is verified.";
+        } else if (text.includes("valuation")) {
+          box.textContent = "SoftSell reviews demand, license type, validity, and quantity to estimate fair value.";
+        } else {
+          box.textContent = "A SoftSell expert can help you value and resell unused software licenses.";
+        }
+
+        event.target.value = "";
+      }
+    }
+  </script>
+</body>
+</html>
