@@ -4,15 +4,11 @@ SoftSell is a responsive one-page marketing website for a fictional software res
 
 ## Live Demo
 
-Add your deployed website link here:
-
-https://your-vercel-link.vercel.app
+https://yashrajomar.github.io/softsell-landing-page/
 
 ## GitHub Repository
 
-Add your GitHub repository link here:
-
-https://github.com/your-username/softsell-landing-page
+https://github.com/YashrajOmar/softsell-landing-page
 
 ## Features
 
